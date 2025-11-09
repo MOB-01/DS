@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <string.h>
+#define SIZE 100
+char stack[SIZE];
+int top = -1;
+void push(char ch) {
+stack[++top] = ch;
+}
+char pop() {
+if (top == -1) return '\0';
+return stack[top--];
+}
+int isMatching(char open, char close) {
+return (open == '(' && close == ')') ||
+(open == '{' && close == '}') ||
+(open == '[' && close == ']');
+}
+int checkBalanced(char *exp) {
+for (int i = 0; i < strlen(exp); i++) {
+char ch = exp[i];
+if (ch == '(' || ch == '{' || ch == '[')
+push(ch);
+else if (ch == ')' || ch == '}' || ch == ']') {
+if (top == -1)
+return 0;
+char temp = pop();
+if (!isMatching(temp, ch))
+return 0;
+}
+}
+return (top == -1);
+}
+int main() {
+char expression[SIZE];
+printf("Enter an expression: ");
+scanf("%s", expression);
+if (checkBalanced(expression))
+printf("Parentheses are balanced.\n");
+else
+printf("Parentheses are NOT balanced.\n");
+return 0;
+}
